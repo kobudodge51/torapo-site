@@ -548,3 +548,15 @@ html[data-theme="light"] .modal-close{background:#E8261A !important;color:#FFFFF
 html[data-theme="light"] footer.foot{color:#5A3A2E !important;text-shadow:none}
 html[data-theme="light"] .hero{color:#FFFFFF}
 html[data-theme="light"] .theme-btn{background:rgba(255,255,255,.2)}
+
+/* ===== 横に動かない調整（携帯） ===== */
+html,body{overflow-x:hidden;overflow-x:clip;touch-action:pan-y;overscroll-behavior-x:none;width:100%;max-width:100%}
+main,.view,section.view{overflow-x:hidden;overflow-x:clip;max-width:100%;touch-action:pan-y}
+main *{max-width:100%;min-width:0;box-sizing:border-box}
+main table,main .tbl-wrap{max-width:100%}
+.bars,.inn,.legend,.form,.prow,.pcard,.game{overflow:hidden}
+.hero,.tabs{max-width:100%;overflow:hidden}
+@media (max-width:480px){
+  .ribbon{white-space:normal;max-width:100%}
+  .hero-sub,.hero-league{overflow-wrap:anywhere}
+}
