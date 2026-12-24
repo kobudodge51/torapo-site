@@ -459,3 +459,38 @@ footer.foot{color:#F2E6CF;font-size:13px}
 .view .muted,.view .note,.view small{color:#F2E6CF !important}
 .view .game:hover,.view .prow:hover,.view .pcard:hover{background:#3A2F27 !important}
 .view .bars .lbl,.view .inn .lbl,.view .inn .n{color:#FFFFFF !important}
+
+/* ===== 携帯表示の調整（最終） ===== */
+html,body{max-width:100%;overflow-x:hidden}
+*{min-width:0}
+img,svg{max-width:100%}
+.hero,.ribbon,.chip,.num,.special,.card{clip-path:none !important}
+.hero{padding:14px 10px 12px}
+.logo{font-size:clamp(30px,10vw,46px);letter-spacing:.02em;word-break:keep-all;overflow-wrap:normal}
+.ribbon{font-size:11px;padding:2px 8px;white-space:nowrap}
+main{padding:10px 6px calc(96px + env(safe-area-inset-bottom));box-sizing:border-box;width:100%}
+.card{padding:12px 10px 14px;overflow:hidden;max-width:100%}
+.card h2{font-size:15px;overflow-wrap:anywhere}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,1fr);padding:4px 2px calc(4px + env(safe-area-inset-bottom));box-sizing:border-box;width:100%;z-index:30}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 0;min-width:0;overflow:hidden}
+.tab svg{width:20px;height:20px;flex:0 0 auto}
+.tab span{font-size:10px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:clip;max-width:100%;letter-spacing:0}
+.grid-2,.grid-3,.grid-4{grid-template-columns:1fr 1fr !important;gap:6px}
+.tile{padding:8px 8px;min-width:0;overflow:hidden}
+.tile .k{font-size:11px;line-height:1.3;overflow-wrap:anywhere}
+.tile .v{font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+.tile .v small{font-size:11px}
+.tile .v[style*="font-size:18px"],.tile .v[style*="font-size:16px"],.tile .v[style*="font-size:15px"]{font-size:15px !important}
+.tile .muted{font-size:11px;overflow-wrap:anywhere}
+.tbl-wrap{overflow:hidden;max-width:100%}
+table.tbl{table-layout:fixed;width:100%;font-size:10px}
+.tbl th,.tbl td{white-space:normal;overflow-wrap:anywhere;word-break:break-all;padding:3px 1px;font-size:10px;line-height:1.25;text-align:center}
+.tbl td:first-child,.tbl th:first-child{text-align:left}
+.prow,.pcard,.game{max-width:100%;overflow:hidden}
+.prow-bar .pb{max-width:100%}
+.bars{max-width:100%;overflow:hidden}
+.insight,.chip,.form,.legend{max-width:100%;overflow-wrap:anywhere}
+.chip{font-size:12px;padding:5px 8px;white-space:normal}
+.modal-box{width:calc(100% - 16px);max-width:100%;max-height:88vh;overflow:auto;box-sizing:border-box}
+.modal{padding:8px}
+.mscore{font-size:22px;word-break:keep-all}
