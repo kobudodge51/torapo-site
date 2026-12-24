@@ -494,3 +494,57 @@ table.tbl{table-layout:fixed;width:100%;font-size:10px}
 .modal-box{width:calc(100% - 16px);max-width:100%;max-height:88vh;overflow:auto;box-sizing:border-box}
 .modal{padding:8px}
 .mscore{font-size:22px;word-break:keep-all}
+
+/* ===== テーマ：ダーク（初期）・ライト ===== */
+/* ダーク：黄色・緑の面に黒い文字を使わない */
+.tile.yellow,.tile.green,.abil .gr.A,.abil .gr.B,.abil .gr.C,.num,.special,.ribbon,.mscore{background-color:#2B231D !important;color:#FFFFFF !important;border-color:#FFC61A !important}
+.tile.yellow .k,.tile.yellow .v,.tile.green .k,.tile.green .v,.abil .gr.A,.abil .gr.B,.abil .gr.C,.num,.special,.ribbon{color:#FFD84D !important}
+.num,.special{background-color:#E8261A !important;color:#FFFFFF !important}
+.ribbon{background-color:#E8261A !important;color:#FFFFFF !important}
+.view .tile.yellow *,.view .tile.green *{color:#FFFFFF !important}
+.view .tile.yellow .v,.view .tile.green .v{color:#FFD84D !important}
+.view .abil .gr.A,.view .abil .gr.B{background-color:#3A2F27 !important;color:#FFD84D !important}
+.view .abil .gr.S{background-color:#E8261A !important;color:#FFFFFF !important}
+
+/* テーマ切替ボタン */
+.theme-btn{position:absolute;right:8px;top:8px;z-index:5;border:2px solid #FFFFFF;background:rgba(0,0,0,.25);color:#FFFFFF;border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;font-weight:900;cursor:pointer;clip-path:none}
+.hero{position:relative}
+
+/* ライト */
+html[data-theme="light"] body{background:#F4EFE4 !important;color:#1E1A17 !important;background-attachment:scroll !important}
+html[data-theme="light"] .card,html[data-theme="light"] .prow,html[data-theme="light"] .pcard,html[data-theme="light"] .game,html[data-theme="light"] .bars,html[data-theme="light"] .insight,html[data-theme="light"] .tbl-wrap,html[data-theme="light"] .modal-box,html[data-theme="light"] .view .card,html[data-theme="light"] .view .prow,html[data-theme="light"] .view .game{background:#FFFFFF !important;background-color:#FFFFFF !important;color:#1E1A17 !important;border-color:#1E1A17 !important}
+html[data-theme="light"] .card h2{color:#8E130C !important;text-shadow:none !important}
+html[data-theme="light"] .card::before{background:#E8261A !important}
+html[data-theme="light"] .insight{background:#FFF7E0 !important;border-left-color:#E8261A !important}
+html[data-theme="light"] .tile,html[data-theme="light"] .view .tile{background:#FFFFFF !important;color:#1E1A17 !important;border-color:#1E1A17 !important;border-top:4px solid #E8261A !important;border-left:1px solid #1E1A17 !important}
+html[data-theme="light"] .tile .k,html[data-theme="light"] .tile .muted,html[data-theme="light"] .view .tile .k{color:#5A3A2E !important}
+html[data-theme="light"] .tile .v,html[data-theme="light"] .view .tile .v{color:#1E1A17 !important}
+html[data-theme="light"] .tile.yellow,html[data-theme="light"] .tile.green,html[data-theme="light"] .view .tile.yellow,html[data-theme="light"] .view .tile.green{background:#FFF8DC !important}
+html[data-theme="light"] .tile.yellow *,html[data-theme="light"] .tile.green *,html[data-theme="light"] .view .tile.yellow *,html[data-theme="light"] .view .tile.green *{color:#1E1A17 !important}
+html[data-theme="light"] .tile.blue,html[data-theme="light"] .view .tile.blue{background:#E8F0FB !important}
+html[data-theme="light"] .tile.blue *,html[data-theme="light"] .view .tile.blue *{color:#1E1A17 !important}
+html[data-theme="light"] .tile.red,html[data-theme="light"] .view .tile.red{background:#FDECEA !important}
+html[data-theme="light"] .tile.red *,html[data-theme="light"] .view .tile.red *{color:#1E1A17 !important}
+html[data-theme="light"] .view *{color:#1E1A17}
+html[data-theme="light"] .view .tbl th{background:#8E130C !important;color:#FFFFFF !important}
+html[data-theme="light"] .view .tbl td{background:#FFFFFF !important;color:#1E1A17 !important;border-top-color:#D9CFBE !important}
+html[data-theme="light"] .view .tbl tr:nth-child(even) td{background:#F7F3EA !important}
+html[data-theme="light"] .view .tbl tr.hl td{background:#FFF1C2 !important;color:#1E1A17 !important;font-weight:700}
+html[data-theme="light"] .view .chip{background:#FFFFFF !important;color:#1E1A17 !important;border-color:#1E1A17 !important}
+html[data-theme="light"] .view .chip.on{background:#E8261A !important;color:#FFFFFF !important}
+html[data-theme="light"] .view .mscore{background:#FFFFFF !important;color:#8E130C !important;border-color:#1E1A17 !important}
+html[data-theme="light"] .view .num{background:#E8261A !important;color:#FFFFFF !important;border-color:#1E1A17 !important}
+html[data-theme="light"] .view .special{background:#FFC61A !important;color:#1E1A17 !important}
+html[data-theme="light"] .view .abil .bar{background:#E8E2D4 !important}
+html[data-theme="light"] .view .abil .gr{background:#FFFFFF !important;color:#1E1A17 !important;border-color:#1E1A17 !important}
+html[data-theme="light"] .view .abil .gr.S{background:#E8261A !important;color:#FFFFFF !important}
+html[data-theme="light"] .view .abil .gr.A{background:#FFC61A !important;color:#1E1A17 !important}
+html[data-theme="light"] .view .abil .gr.B{background:#3FBF5C !important;color:#FFFFFF !important}
+html[data-theme="light"] .view .prow-bar .pb,html[data-theme="light"] .view .mbar .track{background:#E8E2D4 !important}
+html[data-theme="light"] .view .rank-title{color:#8E130C !important}
+html[data-theme="light"] .view .muted,html[data-theme="light"] .view small,html[data-theme="light"] .view .note{color:#5A3A2E !important}
+html[data-theme="light"] .modal{background:rgba(30,26,23,.55)}
+html[data-theme="light"] .modal-close{background:#E8261A !important;color:#FFFFFF !important}
+html[data-theme="light"] footer.foot{color:#5A3A2E !important;text-shadow:none}
+html[data-theme="light"] .hero{color:#FFFFFF}
+html[data-theme="light"] .theme-btn{background:rgba(255,255,255,.2)}

@@ -675,3 +675,22 @@ renderNotes();
   </div>`;
   document.getElementById("view-home").innerHTML = html;
 })();
+
+
+/* ---------- テーマ切替（ダーク／ライト） ---------- */
+(function(){
+  const root = document.documentElement;
+  const btn = document.getElementById("themeBtn");
+  function apply(t){
+    root.dataset.theme = t;
+    btn.textContent = t === "light" ? "ダークモード" : "ライトモード";
+  }
+  let saved = "dark";
+  try { saved = localStorage.getItem("torapo-theme") || "dark"; } catch(e) {}
+  apply(saved);
+  btn.addEventListener("click", () => {
+    const next = root.dataset.theme === "light" ? "dark" : "light";
+    apply(next);
+    try { localStorage.setItem("torapo-theme", next); } catch(e) {}
+  });
+})();
