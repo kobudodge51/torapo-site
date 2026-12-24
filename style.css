@@ -658,3 +658,10 @@ header.hero,main,footer.foot,section.view,.modal{max-width:100%;overflow-x:hidde
 footer.foot{width:100%;box-sizing:border-box;padding-left:14px !important;padding-right:14px !important}
 footer.foot p{margin:0;white-space:normal !important;overflow-wrap:anywhere;word-break:normal}
 nav.tabs{max-width:100%;overflow:hidden}
+
+/* ===== 試合一覧の得点（9-6 など）が見えるように ===== */
+.game .score,.view .game .score,.view .game .score *{color:#FFFFFF !important;opacity:1 !important}
+.game .score{background:#0A0807 !important;background-color:#0A0807 !important;font-weight:900}
+.game .score .res{color:#FFFFFF !important}
+html[data-theme="light"] .game .score,html[data-theme="light"] .view .game .score{background:#2B231D !important;color:#FFFFFF !important}
+html[data-theme="light"] .game .score *{color:#FFFFFF !important}
