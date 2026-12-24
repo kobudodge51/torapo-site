@@ -647,7 +647,7 @@ renderNotes();
   const html = `
   
   <div class="card">
-    <h2>TORAPO vs 通算成績</h2>
+    <h2>通算成績</h2>
     <div class="grid-2" style="font-family:'Arial Black',sans-serif;font-style:italic;color:#FFC61A">
       <div>TORAPO <b style="color:#FFF;font-size:22px">${ALL.w}勝 ${ALL.l}敗</b></div>
       <div style="text-align:right">勝率 <b style="color:#FFF;font-size:22px">${rate(pct(ALL.w, total))}</b></div>
@@ -660,13 +660,13 @@ renderNotes();
     </div>
   </div>
   <div class="card">
-    <h2>SPECIAL MOVE</h2>
+    <h2>注目選手</h2>
     ${bLead ? `<p style="margin:4px 0"><span class="special">打率</span> <b>${E(nameOf(bLead.no))}</b>　${rate(bLead.avg)}（打席20以上）</p>` : ""}
-    ${hLead ? `<p style="margin:4px 0"><span class="special">HR</span> <b>${E(nameOf(hLead.no))}</b>　${hLead.hr}本</p>` : ""}
-    ${pLead ? `<p style="margin:4px 0"><span class="special">ERA</span> <b>${E(nameOf(pLead.no))}</b>　防御率${fix(pLead.era)}（10回以上）</p>` : ""}
+    ${hLead ? `<p style="margin:4px 0"><span class="special">本塁打</span> <b>${E(nameOf(hLead.no))}</b>　${hLead.hr}本</p>` : ""}
+    ${pLead ? `<p style="margin:4px 0"><span class="special">防御率</span> <b>${E(nameOf(pLead.no))}</b>　防御率${fix(pLead.era)}（10回以上）</p>` : ""}
   </div>
   <div class="card">
-    <h2>TEAM STATUS</h2>
+    <h2>チームの数字</h2>
     <div class="grid-2">
       <div class="tile"><div class="k">チーム打率</div><div class="v">${rate(TEAM_BAT.avg)}</div></div>
       <div class="tile"><div class="k">チーム防御率（7回換算）</div><div class="v">${fix(TEAM_PIT.era7)}</div></div>
