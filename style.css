@@ -591,3 +591,48 @@ main{padding-top:12px !important;padding-bottom:calc(104px + env(safe-area-inset
 .tab img.tab-ico{width:22px !important;height:22px !important}
 .tab span{font-size:9px !important;letter-spacing:-0.02em}
 img,svg,table,.bars,.tbl-wrap{max-width:100%}
+
+/* ===== 固定の下メニューを全部見せる／文字の見えやすさ／はみ出し防止 ===== */
+.theme-btn{position:static !important;display:inline-block !important;margin:10px auto 0 !important;right:auto !important;top:auto !important;font-size:11px !important;padding:3px 12px !important}
+.hero{text-align:center}
+.tabs{position:fixed !important;left:50% !important;right:auto !important;transform:translateX(-50%);width:100% !important;max-width:100% !important;bottom:0 !important;display:flex !important;justify-content:space-around;align-items:stretch;padding:4px 2px calc(4px + env(safe-area-inset-bottom)) !important;box-sizing:border-box}
+.tab{flex:1 1 0;min-width:0;max-width:17%;padding:4px 0 !important}
+.tab span{font-size:9px !important;white-space:nowrap}
+main{padding-bottom:calc(110px + env(safe-area-inset-bottom)) !important}
+footer.foot{white-space:normal !important;text-align:center;font-size:11px;padding:0 14px 120px !important;line-height:1.6}
+.abil{grid-template-columns:84px minmax(0,1fr) 34px !important;gap:6px !important}
+.abil-val{text-align:right;padding-right:40px;margin:-2px 0 6px;font-size:11px;white-space:normal;overflow-wrap:anywhere}
+@media (max-width:480px){
+  .abil{grid-template-columns:72px minmax(0,1fr) 30px !important}
+  .abil .lab{font-size:10px;line-height:1.3}
+  .abil-val{padding-right:36px;font-size:10px}
+  table.tbl:has(th:nth-child(15)) th:nth-child(2),table.tbl:has(th:nth-child(15)) td:nth-child(2),
+  table.tbl:has(th:nth-child(15)) th:nth-child(6),table.tbl:has(th:nth-child(15)) td:nth-child(6),
+  table.tbl:has(th:nth-child(15)) th:nth-child(10),table.tbl:has(th:nth-child(15)) td:nth-child(10),
+  table.tbl:has(th:nth-child(15)) th:nth-child(11),table.tbl:has(th:nth-child(15)) td:nth-child(11),
+  table.tbl:has(th:nth-child(15)) th:nth-child(13),table.tbl:has(th:nth-child(15)) td:nth-child(13),
+  table.tbl:has(th:nth-child(15)) th:nth-child(15),table.tbl:has(th:nth-child(15)) td:nth-child(15),
+  table.tbl:has(th:nth-child(13):last-child) th:nth-child(4),table.tbl:has(th:nth-child(13):last-child) td:nth-child(4),
+  table.tbl:has(th:nth-child(13):last-child) th:nth-child(13),table.tbl:has(th:nth-child(13):last-child) td:nth-child(13){display:none}
+  table.tbl td,table.tbl th{font-size:10px !important;white-space:nowrap;overflow-wrap:normal;word-break:keep-all;padding:4px 1px !important}
+}
+/* 白い面の上の文字：ライトモードで見えるように */
+html[data-theme="light"] [style*="color:#FFD84D"],html[data-theme="light"] [style*="color:#FFC61A"]{color:#8E130C !important}
+html[data-theme="light"] [style*="color:#FFF"],html[data-theme="light"] [style*="color:#fff"]{color:#1E1A17 !important}
+html[data-theme="light"] .modal-box,html[data-theme="light"] .modal-box .card{background:#FFFFFF !important;color:#1E1A17 !important}
+html[data-theme="light"] .modal-box .muted,html[data-theme="light"] .modal-box small,html[data-theme="light"] .modal-box .card .muted{color:#5A3A2E !important}
+html[data-theme="light"] .modal-box .card h2{color:#8E130C !important}
+html[data-theme="light"] .abil .gr{background:#FFFFFF !important;color:#1E1A17 !important}
+html[data-theme="light"] .abil .gr.S{background:#E8261A !important;color:#FFFFFF !important}
+html[data-theme="light"] .abil .gr.A{background:#FFC61A !important;color:#1E1A17 !important}
+html[data-theme="light"] .abil .gr.B{background:#3FBF5C !important;color:#FFFFFF !important}
+html[data-theme="light"] .abil .bar{background:#E8E2D4 !important}
+html[data-theme="light"] .abil .lab{color:#1E1A17 !important}
+html:not([data-theme="light"]) .modal-box,html:not([data-theme="light"]) .modal-box .card{background-color:#2B231D !important;color:#FFFFFF !important}
+html:not([data-theme="light"]) .modal-box .card h2{color:#FFD84D !important}
+html:not([data-theme="light"]) .modal-box .muted,html:not([data-theme="light"]) .modal-box small{color:#F2E6CF !important}
+html:not([data-theme="light"]) .modal-box .abil .lab{color:#FFFFFF !important}
+html:not([data-theme="light"]) .modal-box .abil .gr{background:#3A2F27 !important;color:#FFD84D !important}
+html:not([data-theme="light"]) .modal-box .abil .gr.S{background:#E8261A !important;color:#FFFFFF !important}
+html:not([data-theme="light"]) .modal-box .abil .gr.A{background:#FFC61A !important;color:#1E1A17 !important}
+html:not([data-theme="light"]) .modal-box .abil .gr.B{background:#3FBF5C !important;color:#1E1A17 !important}

@@ -152,7 +152,7 @@ function abilityHTML(list){
       <div class="bar"><i style="width:${GRADE_VAL[a.g]}%"></i></div>
       <div class="gr ${a.g}">${a.g}</div>
     </div>
-    <div class="muted" style="margin:-2px 0 4px 118px">${esc(a.shown)}</div>`).join("");
+    <div class="muted abil-val">${esc(a.shown)}</div>`).join("");
 }
 
 /* ---------- 画面の切り替え ---------- */
