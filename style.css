@@ -651,3 +651,10 @@ html:not([data-theme="light"]) .modal-box .abil .gr.B{background:#3FBF5C !import
   table.tbl th,table.tbl td{border-left:1px solid rgba(0,0,0,.08)}
   .tbl-wrap{margin-bottom:10px}
 }
+
+/* ===== 横のずれを止める：各部分の外にはみ出した分を切る（携帯） ===== */
+html,body{overflow-x:hidden;max-width:100%}
+header.hero,main,footer.foot,section.view,.modal{max-width:100%;overflow-x:hidden;contain:paint}
+footer.foot{width:100%;box-sizing:border-box;padding-left:14px !important;padding-right:14px !important}
+footer.foot p{margin:0;white-space:normal !important;overflow-wrap:anywhere;word-break:normal}
+nav.tabs{max-width:100%;overflow:hidden}
