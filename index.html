@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>トランスポーターズ 2026 シーズン記録</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login" id="login">
+  <form class="login-box" id="loginForm" autocomplete="off">
+    <p class="ribbon">2026 SEASON</p>
+    <h1 class="login-logo">TORAPO</h1>
+    <p class="login-sub">トランスポーターズ 記録ページ</p>
+    <label class="login-label" for="loginId">ログインID</label>
+    <input class="login-input" id="loginId" type="text" autocapitalize="off" autocomplete="username" required>
+    <label class="login-label" for="loginPw">パスワード</label>
+    <input class="login-input" id="loginPw" type="password" autocomplete="current-password" required>
+    <p class="login-error" id="loginError" hidden>IDかパスワードが違います</p>
+    <button class="login-btn" type="submit">ログイン</button>
+  </form>
+</div>
+
+<header class="hero">
+  <div class="hero-stripes"></div>
+  <div class="hero-inner">
+    <p class="ribbon">2026 SEASON</p>
+    <h1 class="logo">TORAPO</h1>
+    <p class="hero-sub">トランスポーターズ 公式記録ページ</p>
+    <p class="hero-league" id="heroLeague"></p>
+  </div>
+</header>
+
+
+<main>
+  <section id="view-home" class="view active"></section>
+  <section id="view-games" class="view"></section>
+  <section id="view-players" class="view"></section>
+  <section id="view-ranking" class="view"></section>
+  <section id="view-analysis" class="view"></section>
+  <section id="view-notes" class="view"></section>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="閉じる">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<nav class="tabs" id="tabs" aria-label="メニュー">
+  <button class="tab active" data-view="home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+    <span>ホーム</span>
+  </button>
+  <button class="tab" data-view="games">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg>
+    <span>試合</span>
+  </button>
+  <button class="tab" data-view="players">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+    <span>選手</span>
+  </button>
+  <button class="tab" data-view="ranking">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M6 3h12v5a6 6 0 0 1-12 0z"/><path d="M6 5H3v2a3 3 0 0 0 3 3M18 5h3v2a3 3 0 0 1-3 3"/></svg>
+    <span>ランキング</span>
+  </button>
+  <button class="tab" data-view="analysis">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+    <span>分析</span>
+  </button>
+  <button class="tab" data-view="notes">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg>
+    <span>データ</span>
+  </button>
+</nav>
+
+<footer class="foot">
+  <p>記録の出典：モモンガネット（トランスポーターズ公式ページ）。このページは非公式の集計ページです。</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
