@@ -560,3 +560,7 @@ main table,main .tbl-wrap{max-width:100%}
   .ribbon{white-space:normal;max-width:100%}
   .hero-sub,.hero-league{overflow-wrap:anywhere}
 }
+
+/* ===== 下のメニュー：アイコン画像 ===== */
+.tab img.tab-ico{width:24px;height:24px;object-fit:contain;display:block;flex:0 0 auto}
+.tab.active img.tab-ico{filter:drop-shadow(0 0 2px #FFC61A) drop-shadow(0 0 1px #FFC61A)}
