@@ -19,7 +19,6 @@
   input[type=text],input[type=password]{width:100%;padding:9px;border:2px solid var(--line);border-radius:4px;font-size:15px}
   button{font:inherit;font-weight:900;padding:8px 12px;border:2px solid var(--line);border-radius:4px;background:var(--red);color:#fff;cursor:pointer}
   button:disabled{background:#CFC7B8;color:#6B6258;cursor:not-allowed}
-  button.sub{background:#fff;color:var(--ink)}
   .row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;border:2px solid var(--line);border-radius:6px;padding:8px;margin-bottom:8px;background:#fff}
   .thumb{position:relative;width:64px;height:64px;border:2px solid var(--line);border-radius:4px;background:#E8E2D4;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#5A3A2E;text-align:center}
   .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -31,9 +30,6 @@
   .st.ok{color:#2E7D32}.st.ng{color:#B3261E}
   .hide{display:none !important}
   .login{max-width:360px;margin:40px auto}
-  details{margin:6px 0}details summary{cursor:pointer;color:var(--dark);margin-bottom:6px}
-  a{color:var(--dark);font-weight:700}
-  .ok{color:#2E7D32;font-weight:700}.ng{color:#B3261E;font-weight:700}
 </style>
 </head>
 <body>
@@ -55,41 +51,9 @@
 
   <div id="adminBox" class="hide">
     <section class="card">
-      <h2>はじめに（管理者の方へ）</h2>
-      <p class="muted">写真を登録するには、次の2つが必要です。</p>
-      <ol class="muted">
-        <li>GitHubのアカウント（無料で作れます）。このサイトの管理者として追加してもらう必要があります。</li>
-        <li>そのアカウントで作るトークン（下の「1.」で手順を説明しています）。</li>
-      </ol>
-      <p class="muted">手順が分からないときは、「トークンの作り方」を開いてください。</p>
-      <details>
-        <summary><b>トークンの作り方（順番どおりに進めてください）</b></summary>
-        <ol class="muted">
-          <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">このリンク（トークン作成画面）</a>を開く（GitHubにログインした状態で開いてください）</li>
-          <li>「Token name」に <b>torapo-admin</b> と入力する</li>
-          <li>「Expiration」で期間を選ぶ（例：90 days）</li>
-          <li>「Repository access」で「Only select repositories」を選び、<b>torapo-site</b> にチェックを入れる</li>
-          <li>「Permissions」の「Repository permissions」で「Contents」を探し、<b>Read and write</b> を選ぶ</li>
-          <li>一番下の「Generate token」を押す</li>
-          <li>表示された <b>github_pat_</b> で始まる文字列をコピーし、下の「1.」の欄に貼る</li>
-        </ol>
-      </details>
+      <h2>選手の写真</h2>
+      <p class="muted">写真を選ぶと、正方形にそろえてこのサイトに保存します。保存すると、公開ページの選手一覧と選手の詳細に表示されます。写真は誰でも見られる状態で公開されるため、選手本人や保護者の了承を得たものだけを登録してください。</p>
     </section>
-
-    <section class="card">
-      <h2>1. GitHubトークン（この端末だけに保存）</h2>
-      <p class="muted">写真の保存には、GitHubのトークンが必要です。トークンはこの端末のブラウザにだけ保存され、サイトのファイルには書き込まれません。</p>
-      <p><input type="password" id="tokenInput" placeholder="github_pat_で始まるトークン" autocomplete="off"></p>
-      <p><button type="button" id="tokenSave" class="sub">トークンを保存</button>
-        <span class="muted" id="tokenState"></span></p>
-      <p class="muted" id="tokenCheck"></p>
-    </section>
-
-    <section class="card">
-      <h2>2. 選手の写真</h2>
-      <p class="muted">写真を選ぶと、正方形にそろえて保存します。保存すると公開サイトに数分で反映されます。写真は誰でも見られる状態で公開されるため、選手本人や保護者の了承を得たものだけを登録してください。</p>
-    </section>
-
     <div id="list"></div>
   </div>
 </main>

@@ -349,8 +349,11 @@ function openGame(idx){
 }
 
 /* ---------- 選手 ---------- */
+let PHOTOS = {};
 function numHTML(no){
-  return `<div class="num has-ph">${esc(no)}<img src="photos/${esc(no)}.jpg" alt="" onerror="this.parentNode.classList.remove('has-ph');this.remove()"></div>`;
+  const ph = PHOTOS[String(no)];
+  if (!ph) return `<div class="num">${esc(no)}</div>`;
+  return `<div class="num has-ph">${esc(no)}<img src="${esc(ph.url)}?t=${ph.t}" alt="" onerror="this.parentNode.classList.remove('has-ph');this.remove()"></div>`;
 }
 function renderPlayers(){
   const rows = DATA.roster.slice().sort((a,b) => (+a.no) - (+b.no)).map(p => {
@@ -751,3 +754,15 @@ renderNotes();
     try { localStorage.setItem("torapo-theme", next); } catch(e) {}
   });
 })();
+
+/* 登録済みの選手写真を読み込み、選手の表示を更新する */
+async function loadPhotos(){
+  try {
+    const r = await fetch("/api/photos", { cache: "no-store" });
+    if (!r.ok) return;
+    const j = await r.json();
+    PHOTOS = j.photos || {};
+    renderPlayers();
+  } catch(e) {}
+}
+loadPhotos();

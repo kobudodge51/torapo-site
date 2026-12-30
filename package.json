@@ -1,0 +1,7 @@
+{
+  "name": "torapo-site",
+  "private": true,
+  "dependencies": {
+    "@vercel/blob": "latest"
+  }
+}
