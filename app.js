@@ -309,7 +309,7 @@ function openGame(idx){
   openModal(`
     <div class="mhead">
       <div>
-        <div class="muted">${esc(g.date)}（${esc(g.time || "")}）</div>
+        <div class="muted">${esc(g.date)}${g.time ? "（" + esc(g.time) + "）" : ""}</div>
         <h2>vs ${esc(g.opponent)}</h2>
         <div class="muted">${esc(gameKind(g))}・${esc(g.venue || "")}${g.game_no ? "・" + esc(g.game_no) : ""}</div>
       </div>
