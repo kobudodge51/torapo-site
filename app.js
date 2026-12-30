@@ -661,9 +661,9 @@ renderNotes();
   </div>
   <div class="card">
     <h2>注目選手</h2>
-    ${bLead ? `<p style="margin:4px 0"><span class="special">打率</span> <b>${E(nameOf(bLead.no))}</b>　${rate(bLead.avg)}（打席20以上）</p>` : ""}
-    ${hLead ? `<p style="margin:4px 0"><span class="special">本塁打</span> <b>${E(nameOf(hLead.no))}</b>　${hLead.hr}本</p>` : ""}
-    ${pLead ? `<p style="margin:4px 0"><span class="special">防御率</span> <b>${E(nameOf(pLead.no))}</b>　防御率${fix(pLead.era)}（10回以上）</p>` : ""}
+    ${bLead ? `<p class="hl-line"><span class="special">打率</span><b>${E(nameOf(bLead.no))}</b><span class="hl-val">${rate(bLead.avg)}<small>（打席20以上）</small></span></p>` : ""}
+    ${hLead ? `<p class="hl-line"><span class="special">本塁打</span><b>${E(nameOf(hLead.no))}</b><span class="hl-val">${hLead.hr}本</span></p>` : ""}
+    ${pLead ? `<p class="hl-line"><span class="special">防御率</span><b>${E(nameOf(pLead.no))}</b><span class="hl-val">${fix(pLead.era)}<small>（10回以上）</small></span></p>` : ""}
   </div>
   <div class="card">
     <h2>チームの数字</h2>
@@ -673,7 +673,30 @@ renderNotes();
     </div>
     <p class="muted" style="margin:10px 0 0;font-size:11px">くわしくは「試合」「選手」「ランキング」「分析」へ。</p>
   </div>`;
-  document.getElementById("view-home").innerHTML = html;
+  const bTop = (key,title,minPa,f) => {
+    const rows = BAT.filter(b => b.pa >= minPa && b[key] !== null).sort((a,b) => (b[key]-a[key]) || ((b.pa||0)-(a.pa||0))).slice(0,5);
+    return rankTable(title, rows, [{h:"成績", f}]);
+  };
+  const pTop = (key,title,minIp,asc,f) => {
+    const rows = PIT.filter(p => p.ip >= minIp && p[key] !== null).sort((a,b) => asc ? a[key]-b[key] : b[key]-a[key]).slice(0,5);
+    return rankTable(title, rows, [{h:"成績", f}]);
+  };
+  const rankHTML = `
+  <div class="home-sec">打撃ランキング（上位5人）</div>
+  <div class="grid-2">
+    ${bTop("avg","打率（打席20以上）",20, b => rate(b.avg))}
+    ${bTop("hr","本塁打",1, b => b.hr + "本")}
+    ${bTop("rbi","打点",1, b => b.rbi + "点")}
+    ${bTop("sb","盗塁",1, b => b.sb + "個")}
+  </div>
+  <div class="home-sec">投手ランキング（上位5人）</div>
+  <div class="grid-2">
+    ${pTop("era","防御率（投球回10以上）",10,true, p => fix(p.era))}
+    ${pTop("so","奪三振",1,false, p => p.so + "個")}
+    ${pTop("w","勝利",1,false, p => p.w + "勝")}
+    ${pTop("ip","投球回",1,false, p => fix(p.ip,1) + "回")}
+  </div>`;
+  document.getElementById("view-home").innerHTML = html + rankHTML;
 })();
 
 
