@@ -36,14 +36,44 @@ $("#loginForm").addEventListener("submit", async e => {
 function refreshTokenState(){
   const has = !!localStorage.getItem(TOKEN_KEY);
   $("#tokenState").textContent = has ? "（保存済み）" : "（未保存）";
+  if (has) checkToken();
 }
-$("#tokenSave").addEventListener("click", () => {
+$("#tokenSave").addEventListener("click", async () => {
   const v = $("#tokenInput").value.trim();
   if (!v){ alert("トークンを入力してください。"); return; }
   localStorage.setItem(TOKEN_KEY, v);
   $("#tokenInput").value = "";
   refreshTokenState();
+  await checkToken();
 });
+
+/* 保存したトークンで、写真を保存できるかを確かめる */
+async function checkToken(){
+  const box = $("#tokenCheck");
+  box.className = "muted";
+  box.textContent = "トークンを確認しています…";
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}`, {
+      headers: { "Authorization": `Bearer ${localStorage.getItem(TOKEN_KEY) || ""}`, "Accept": "application/vnd.github+json" }
+    });
+    if (r.status === 401){
+      box.className = "ng"; box.textContent = "トークンが正しくありません。作り直して、もう一度保存してください。";
+    } else if (r.status === 404){
+      box.className = "ng"; box.textContent = "このトークンでは「torapo-site」が見えません。Repository accessで torapo-site を選んでください。";
+    } else if (!r.ok){
+      box.className = "ng"; box.textContent = "確認できませんでした（" + r.status + "）。";
+    } else {
+      const j = await r.json();
+      if (j.permissions && j.permissions.push){
+        box.className = "ok"; box.textContent = "OK：写真を保存できます。";
+      } else {
+        box.className = "ng"; box.textContent = "読むことはできますが、保存する権限がありません。Contentsを「Read and write」にして作り直してください。";
+      }
+    }
+  } catch(e){
+    box.className = "ng"; box.textContent = "GitHubに接続できませんでした。通信環境を確かめてください。";
+  }
+}
 
 /* 写真を正方形（480px・JPEG）に変換 */
 function fileToJpegBase64(file){
@@ -87,6 +117,7 @@ async function savePhoto(no, name, b64){
   const g = await ghFetch(`${path}?ref=${BRANCH}`);
   if (g.status === 200) sha = (await g.json()).sha;
   else if (g.status !== 404) throw new Error(await errorText(g));
+  if (g.status === 401) throw new Error("トークンが正しくありません");
   const body = { message: `写真を更新: No.${no} ${name}`, content: b64, branch: BRANCH };
   if (sha) body.sha = sha;
   const p = await ghFetch(path, { method: "PUT", body: JSON.stringify(body) });
