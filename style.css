@@ -697,3 +697,9 @@ html:not([data-theme="light"]) .modal-box table.tbl th{background:#8E130C !impor
 html:not([data-theme="light"]) .modal-box table.tbl td.nm,html:not([data-theme="light"]) .modal-box table.tbl td.l{color:#FFFFFF !important;font-weight:700}
 html[data-theme="light"] .modal-box table.tbl td{background:#FFFFFF !important;color:#1E1A17 !important}
 html[data-theme="light"] .modal-box table.tbl th{background:#8E130C !important;color:#FFFFFF !important}
+
+/* ===== ホームの通算成績の枠・注目選手の見出しの幅をそろえる（携帯） ===== */
+.rec-top,.rec-top *{border:0 !important;outline:0 !important;box-shadow:none !important}
+.rec-top{background:transparent !important;padding:0 !important;margin:0 !important;align-items:center}
+.rec-top > div{white-space:nowrap}
+.special{display:inline-block !important;width:88px;text-align:center;margin-right:8px;font-size:12px !important;padding:3px 0 !important;vertical-align:middle;box-sizing:border-box}

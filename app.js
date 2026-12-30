@@ -648,8 +648,8 @@ renderNotes();
   
   <div class="card">
     <h2>通算成績</h2>
-    <div class="grid-2" style="font-family:'Arial Black',sans-serif;font-style:italic;color:#FFC61A">
-      <div>TORAPO <b style="color:#FFF;font-size:22px">${ALL.w}勝 ${ALL.l}敗</b></div>
+    <div class="grid-2 rec-top" style="font-family:'Arial Black',sans-serif;font-style:italic;color:#FFC61A">
+      <div><b style="color:#FFF;font-size:22px">${ALL.w}勝${ALL.l}敗</b></div>
       <div style="text-align:right">勝率 <b style="color:#FFF;font-size:22px">${rate(pct(ALL.w, total))}</b></div>
     </div>
     <div class="life"><i style="width:${pctW}%"></i><b>${ALL.w}勝 / ${total}試合</b></div>
