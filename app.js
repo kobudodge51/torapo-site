@@ -155,6 +155,19 @@ function abilityHTML(list){
     <div class="muted abil-val">${esc(a.shown)}</div>`).join("");
 }
 
+/* 選手ポイント（打撃・投手の各能力の平均。S=100 A=82 B=64 C=46 D=28 E=12） */
+function pointGrade(p){ return p>=90 ? "S" : p>=75 ? "A" : p>=60 ? "B" : p>=45 ? "C" : p>=30 ? "D" : "E"; }
+function playerScore(no){
+  const b = batOf(no), pi = pitOf(no);
+  const list = [
+    ...(b && b.pa ? (batAbility(b) || []) : []),
+    ...(pi && pi.ip ? (pitAbility(pi) || []) : [])
+  ];
+  if (!list.length) return null;
+  const pts = Math.round(list.reduce((s,a) => s + GRADE_VAL[a.g], 0) / list.length);
+  return { pts, g: pointGrade(pts) };
+}
+
 /* ---------- 画面の切り替え ---------- */
 const tabs = document.querySelectorAll(".tab");
 function showView(name){
@@ -350,6 +363,11 @@ function renderPlayers(){
       bars += `<div class="prow-bar"><span>防御率</span><div class="pb"><i style="width:${w}%"></i></div><b>${fix(pi.era)}</b></div>`;
     }
     if (!bars) bars = '<span class="muted">今季の記録はまだありません</span>';
+    const sc = playerScore(no);
+    const scoreLine = sc
+      ? `<div class="pscore"><span class="pg ${sc.g}">${sc.g}</span><b>${sc.pts}<small>pt</small></b></div>`
+      : `<div class="pscore none">ポイント：記録なし</div>`;
+    bars = scoreLine + bars;
     return `
     <div class="prow" data-no="${esc(no)}">
       <div class="num">${esc(no)}</div>
@@ -363,7 +381,7 @@ function renderPlayers(){
   document.getElementById("view-players").innerHTML = `
     <div class="card">
       <h2>選手一覧（${DATA.roster.length}人・背番号順）</h2>
-      <p class="muted">行をタップすると、能力（成績からの目安）と年度別の成績が見られます。バーは打率（.500で満タン）と防御率（10.00で空）の目安です。</p>
+      <p class="muted">行をタップすると、能力（成績からの目安）と年度別の成績が見られます。ポイントは打撃と投手の各能力の平均です（S=100、A=82、B=64、C=46、D=28、E=12）。段階は、S 90以上、A 75以上、B 60以上、C 45以上、D 30以上、E 30未満です。</p>
       ${rows}
     </div>`;
   document.querySelectorAll("#view-players .prow").forEach(r =>
@@ -400,6 +418,7 @@ function openPlayer(no){
         <td>${esc(x.so)}</td><td>${esc(x.r)}</td><td>${esc(x.er)}</td><td>${esc(x.pitches)}</td></tr>`).join("")}
     </table></div>` : `<p class="muted">投手の記録はありません。</p>`;
 
+  const sc0 = playerScore(no);
   const bat26 = b && b.pa ? batAbility(b) : null;
   const pit26 = pi && pi.ip >= 5 ? pitAbility(pi) : null;
 
@@ -411,6 +430,7 @@ function openPlayer(no){
         <div class="muted">${esc(r.kana || "")}　${esc(r.position && r.position !== "（未表示）" ? r.position : "")}　${esc(r.bats_throws || "")}</div>
       </div>
     </div>
+    ${sc0 ? `<p class="pscore-big">総合 <b>${sc0.pts}pt</b> <span class="pg ${sc0.g}">${sc0.g}</span></p>` : ""}
     ${personal.length ? `<div class="card"><h3>プロフィール</h3>${personal.map(x => `<div><b>${esc(x[0])}</b>：${esc(x[1])}</div>`).join("")}</div>` : ""}
     <div class="grid-2">
       <div class="card" style="box-shadow:4px 4px 0 var(--navy)">
@@ -424,16 +444,20 @@ function openPlayer(no){
     </div>
     <div class="card" style="box-shadow:4px 4px 0 var(--navy)"><h3>年度別 打撃成績</h3>${batTbl}</div>
     <div class="card" style="box-shadow:4px 4px 0 var(--navy)"><h3>年度別 投手成績</h3>${pitTbl}</div>
-    <p class="muted">能力の段階（S・A・B・C・D・E）は、成績から決めた目安です。公式の能力値ではありません。</p>
+    <p class="muted">ポイントと段階（S・A・B・C・D・E）は、成績から決めた目安です。公式の能力値ではありません。</p>
   `);
 }
 
 /* ---------- ランキング ---------- */
 let rankTab = "bat";
+function rankTitleHTML(t){
+  const m = String(t).match(/^(.*?)（(.+)）$/);
+  return m ? `${esc(m[1])}<small class="rk-sub">（${esc(m[2])}）</small>` : esc(t);
+}
 function rankTable(title, rows, cols){
   return `
     <div class="card" style="box-shadow:4px 4px 0 var(--navy)">
-      <p class="rank-title">${esc(title)}</p>
+      <p class="rank-title">${rankTitleHTML(title)}</p>
       <div class="tbl-wrap"><table class="tbl">
         <tr><th>順位</th><th class="l">選手</th>${cols.map(c => `<th>${esc(c.h)}</th>`).join("")}</tr>
         ${rows.map((r,i) => `<tr class="${i===0 ? "hl" : ""}"><td class="nm">${i+1}</td><td class="l nm">${esc(nameOf(r.no))}</td>${cols.map(c => `<td>${esc(c.f(r))}</td>`).join("")}</tr>`).join("")}
@@ -461,7 +485,7 @@ function renderRanking(){
     </div>`;
   } else {
     body = `<div class="grid-2">
-      ${pitRank("era","防御率（投球回10以上）",10,true, p => fix(p.era))}
+      ${pitRank("era","防御率（投球回10回以上）",10,true, p => fix(p.era))}
       ${pitRank("so","奪三振",1,false, p => p.so + "個")}
       ${pitRank("w","勝利",1,false, p => p.w + "勝")}
       ${pitRank("ip","投球回",1,false, p => fix(p.ip,1) + "回")}
@@ -669,29 +693,29 @@ renderNotes();
     <h2>チームの数字</h2>
     <div class="grid-2">
       <div class="tile"><div class="k">チーム打率</div><div class="v">${rate(TEAM_BAT.avg)}</div></div>
-      <div class="tile"><div class="k">チーム防御率（7回換算）</div><div class="v">${fix(TEAM_PIT.era7)}</div></div>
+      <div class="tile"><div class="k">チーム防御率</div><div class="v">${fix(TEAM_PIT.era7)}</div></div>
     </div>
-    <p class="muted" style="margin:10px 0 0;font-size:11px">くわしくは「試合」「選手」「ランキング」「分析」へ。</p>
+    <p class="muted" style="margin:10px 0 0;font-size:11px">くわしくは「試合」「選手」「ランキング」へ。</p>
   </div>`;
   const bTop = (key,title,minPa,f) => {
-    const rows = BAT.filter(b => b.pa >= minPa && b[key] !== null).sort((a,b) => (b[key]-a[key]) || ((b.pa||0)-(a.pa||0))).slice(0,5);
+    const rows = BAT.filter(b => b.pa >= minPa && b[key] !== null).sort((a,b) => (b[key]-a[key]) || ((b.pa||0)-(a.pa||0))).slice(0,3);
     return rankTable(title, rows, [{h:"成績", f}]);
   };
   const pTop = (key,title,minIp,asc,f) => {
-    const rows = PIT.filter(p => p.ip >= minIp && p[key] !== null).sort((a,b) => asc ? a[key]-b[key] : b[key]-a[key]).slice(0,5);
+    const rows = PIT.filter(p => p.ip >= minIp && p[key] !== null).sort((a,b) => asc ? a[key]-b[key] : b[key]-a[key]).slice(0,3);
     return rankTable(title, rows, [{h:"成績", f}]);
   };
   const rankHTML = `
-  <div class="home-sec">打撃ランキング（上位5人）</div>
+  <div class="home-sec">打撃ランキング（上位3人）</div>
   <div class="grid-2">
     ${bTop("avg","打率（打席20以上）",20, b => rate(b.avg))}
     ${bTop("hr","本塁打",1, b => b.hr + "本")}
     ${bTop("rbi","打点",1, b => b.rbi + "点")}
     ${bTop("sb","盗塁",1, b => b.sb + "個")}
   </div>
-  <div class="home-sec">投手ランキング（上位5人）</div>
+  <div class="home-sec">投手ランキング（上位3人）</div>
   <div class="grid-2">
-    ${pTop("era","防御率（投球回10以上）",10,true, p => fix(p.era))}
+    ${pTop("era","防御率（投球回10回以上）",10,true, p => fix(p.era))}
     ${pTop("so","奪三振",1,false, p => p.so + "個")}
     ${pTop("w","勝利",1,false, p => p.w + "勝")}
     ${pTop("ip","投球回",1,false, p => fix(p.ip,1) + "回")}

@@ -742,3 +742,37 @@ html[data-theme="light"] .theme-wrap .lbl{color:#8E130C}
 html[data-theme="light"] .theme-wrap .lbl.on{color:#8E130C}
 html[data-theme="light"] .hero .theme-wrap .lbl{color:#FFFFFF}
 html[data-theme="light"] .hero .theme-wrap .lbl.on{color:#FFD84D}
+
+
+/* ===== 最終調整（テーマ切替・ロゴ・ポイント・ランキング） ===== */
+.hero .theme-wrap{position:absolute !important;top:8px !important;right:8px !important;margin:0 !important;gap:0 !important;z-index:5}
+.hero .theme-wrap .lbl{display:none !important}
+.theme-btn{width:44px !important;height:24px !important;border-width:2px !important;opacity:.85}
+.theme-btn svg{width:10px !important;height:10px !important;margin-top:-5px !important}
+.theme-btn .sw-moon{left:5px !important}
+.theme-btn .sw-sun{right:4px !important}
+.theme-btn .sw-knob{width:16px !important;height:16px !important;top:2px !important;left:2px !important}
+.theme-btn[aria-checked="true"] .sw-knob{left:22px !important}
+.logo-img{width:min(94%,380px) !important;background:none !important;padding:0 !important;border-radius:0 !important;box-shadow:none !important;border:0 !important}
+.pg{display:inline-block;min-width:24px;padding:1px 6px;text-align:center;font-family:"Arial Black",sans-serif;font-style:italic;font-weight:900;font-size:13px;line-height:1.3;border:2px solid #0A0807;border-radius:3px;color:#1E1A17 !important;background:#E4E9F0}
+.pg.S{background:#E8261A !important;color:#FFFFFF !important}
+.pg.A{background:#FFC61A !important;color:#1E1A17 !important}
+.pg.B{background:#3FBF5C !important;color:#1E1A17 !important}
+.pg.C{background:#8FD3F4 !important;color:#1E1A17 !important}
+.pg.D,.pg.E{background:#E4E9F0 !important;color:#1E1A17 !important}
+.pscore{display:flex;align-items:center;gap:6px;margin-bottom:3px;font-weight:900}
+.pscore b{font-family:"Arial Black",sans-serif;font-style:italic;font-size:15px}
+.pscore small{font-size:10px;margin-left:1px}
+.pscore.none{font-size:11px}
+.pscore-big{margin:4px 0 10px;font-weight:900;display:flex;align-items:center;gap:8px;font-size:15px}
+.pscore-big b{font-family:"Arial Black",sans-serif;font-style:italic;font-size:22px}
+.rank-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-sub{font-size:9px;font-weight:700;letter-spacing:0}
+html[data-theme="light"] .home-sec,html[data-theme="light"] .view .rank-title{color:#8E130C !important;background:none !important}
+html[data-theme="light"] .view .tbl td,html[data-theme="light"] .view .tbl td.nm,html[data-theme="light"] .view .tbl td.l{color:#1E1A17 !important}
+
+/* ライトモード：画面の背景を明るくし、見出し・バーの文字を読める色に */
+html[data-theme="light"] .view{background:transparent !important;background-color:transparent !important}
+html[data-theme="light"] .home-sec{color:#8E130C !important;text-shadow:none !important}
+html[data-theme="light"] .life{background:#E8E2D4 !important;background-color:#E8E2D4 !important;border-color:#1E1A17 !important}
+html[data-theme="light"] .life b{color:#1E1A17 !important;text-shadow:none !important}
