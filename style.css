@@ -712,3 +712,10 @@ html[data-theme="light"] .modal-box table.tbl th{background:#8E130C !important;c
 .hl-val small{font-size:10px;font-weight:700;color:#F2E6CF;margin-left:2px}
 .home-sec{font-family:"Arial Black","Hiragino Kaku Gothic ProN",sans-serif;font-style:italic;font-weight:900;color:#FFD84D;font-size:15px;margin:16px 0 8px;padding-left:4px;letter-spacing:.04em}
 #view-home .card h2{font-size:14px !important}
+
+/* ===== ランキングの表を見出しの直下に詰める（携帯） ===== */
+@media (max-width:480px){
+  .grid-2 .card{display:block !important}
+  .grid-2 .card .tbl-wrap{margin-top:0 !important}
+  .grid-2 .card h2{margin-bottom:4px !important}
+}
