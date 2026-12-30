@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TORAPO">
+<meta name="theme-color" content="#E8261A">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/app-icon-512.png">
 <title>トランスポーターズ 2026 シーズン記録</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -23,11 +28,19 @@
 </div>
 
 <header class="hero">
-  <button id="themeBtn" class="theme-btn" type="button">ライトモード</button>
+  <div class="theme-wrap">
+    <span class="lbl on" id="themeDark">ダーク</span>
+    <button id="themeBtn" class="theme-btn" type="button" role="switch" aria-checked="false" aria-label="ライトモードに切り替え">
+      <svg class="sw-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sw-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+      <span class="sw-knob" aria-hidden="true"></span>
+    </button>
+    <span class="lbl" id="themeLight">ライト</span>
+  </div>
   <div class="hero-stripes"></div>
   <div class="hero-inner">
     <p class="ribbon">2026 SEASON</p>
-    <h1 class="logo">TORAPO</h1>
+    <h1 class="logo"><img src="icons/logo.png" alt="Transporters SHIGA TORAPO" class="logo-img"></h1>
     <p class="hero-sub">トランスポーターズ 公式記録ページ</p>
     <p class="hero-league" id="heroLeague"></p>
   </div>
@@ -66,10 +79,6 @@
   <button class="tab" data-view="ranking">
     <img class="tab-ico" src="icons/ranking.png" alt="" width="24" height="24">
     <span>ランキング</span>
-  </button>
-  <button class="tab" data-view="analysis">
-    <img class="tab-ico" src="icons/analysis.png" alt="" width="24" height="24">
-    <span>分析</span>
   </button>
   <button class="tab" data-view="notes">
     <img class="tab-ico" src="icons/notes.png" alt="" width="24" height="24">

@@ -704,9 +704,15 @@ renderNotes();
 (function(){
   const root = document.documentElement;
   const btn = document.getElementById("themeBtn");
+  const dark = document.getElementById("themeDark");
+  const light = document.getElementById("themeLight");
   function apply(t){
     root.dataset.theme = t;
-    btn.textContent = t === "light" ? "ダークモード" : "ライトモード";
+    const isLight = t === "light";
+    btn.setAttribute("aria-checked", isLight ? "true" : "false");
+    btn.setAttribute("aria-label", isLight ? "ダークモードに切り替え" : "ライトモードに切り替え");
+    dark.classList.toggle("on", !isLight);
+    light.classList.toggle("on", isLight);
   }
   let saved = "dark";
   try { saved = localStorage.getItem("torapo-theme") || "dark"; } catch(e) {}
