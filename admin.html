@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>TORAPO 管理画面</title>
+<style>
+  :root{--ink:#1E1A17;--red:#E8261A;--dark:#8E130C;--gold:#FFC61A;--bg:#F4EFE4;--line:#1E1A17}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Hiragino Sans","Meiryo",sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+  header{background:linear-gradient(180deg,var(--red),var(--dark));color:#fff;padding:14px 16px;border-bottom:4px solid var(--gold)}
+  header h1{margin:0;font-family:"Arial Black",sans-serif;font-style:italic;font-size:20px}
+  header a{color:#FFD84D;font-size:12px}
+  main{max-width:640px;margin:0 auto;padding:14px}
+  .card{background:#fff;border:2px solid var(--line);border-radius:6px;padding:14px;margin-bottom:14px;box-shadow:4px 4px 0 var(--line)}
+  .card h2{margin:0 0 8px;font-size:15px;color:var(--dark)}
+  .muted{color:#5A3A2E;font-size:12px;line-height:1.6}
+  input[type=text],input[type=password]{width:100%;padding:9px;border:2px solid var(--line);border-radius:4px;font-size:15px}
+  button{font:inherit;font-weight:900;padding:8px 12px;border:2px solid var(--line);border-radius:4px;background:var(--red);color:#fff;cursor:pointer}
+  button:disabled{background:#CFC7B8;color:#6B6258;cursor:not-allowed}
+  button.sub{background:#fff;color:var(--ink)}
+  .row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;border:2px solid var(--line);border-radius:6px;padding:8px;margin-bottom:8px;background:#fff}
+  .thumb{position:relative;width:64px;height:64px;border:2px solid var(--line);border-radius:4px;background:#E8E2D4;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#5A3A2E;text-align:center}
+  .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .info b{display:block;font-size:14px}
+  .info small{color:#5A3A2E;font-size:11px}
+  .act{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+  .act input[type=file]{font-size:12px;max-width:100%}
+  .st{font-size:12px;font-weight:700;width:100%}
+  .st.ok{color:#2E7D32}.st.ng{color:#B3261E}
+  .hide{display:none !important}
+  .login{max-width:360px;margin:40px auto}
+</style>
+</head>
+<body>
+<header>
+  <h1>TORAPO 管理画面</h1>
+  <a href="index.html">← 公式記録ページへ戻る</a>
+</header>
+
+<main>
+  <section id="loginBox" class="card login hide">
+    <h2>ログイン</h2>
+    <form id="loginForm">
+      <p><input type="text" id="aId" placeholder="ID" autocomplete="username"></p>
+      <p><input type="password" id="aPw" placeholder="パスワード" autocomplete="current-password"></p>
+      <p><button type="submit">ログイン</button></p>
+      <p class="muted" id="loginErr" hidden>IDかパスワードが違います</p>
+    </form>
+  </section>
+
+  <div id="adminBox" class="hide">
+    <section class="card">
+      <h2>1. GitHubトークン（この端末だけに保存）</h2>
+      <p class="muted">写真の保存には、GitHubのトークンが必要です。トークンはこの端末のブラウザにだけ保存され、サイトのファイルには書き込まれません。</p>
+      <p><input type="password" id="tokenInput" placeholder="github_pat_で始まるトークン" autocomplete="off"></p>
+      <p><button type="button" id="tokenSave" class="sub">トークンを保存</button>
+        <span class="muted" id="tokenState"></span></p>
+    </section>
+
+    <section class="card">
+      <h2>2. 選手の写真</h2>
+      <p class="muted">写真を選ぶと、正方形にそろえて保存します。保存すると公開サイトに数分で反映されます。写真は誰でも見られる状態で公開されるため、選手本人や保護者の了承を得たものだけを登録してください。</p>
+    </section>
+
+    <div id="list"></div>
+  </div>
+</main>
+
+<script src="data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

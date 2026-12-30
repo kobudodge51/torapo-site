@@ -349,6 +349,9 @@ function openGame(idx){
 }
 
 /* ---------- 選手 ---------- */
+function numHTML(no){
+  return `<div class="num has-ph">${esc(no)}<img src="photos/${esc(no)}.jpg" alt="" onerror="this.parentNode.classList.remove('has-ph');this.remove()"></div>`;
+}
 function renderPlayers(){
   const rows = DATA.roster.slice().sort((a,b) => (+a.no) - (+b.no)).map(p => {
     const no = String(p.no);
@@ -365,12 +368,12 @@ function renderPlayers(){
     if (!bars) bars = '<span class="muted">今季の記録はまだありません</span>';
     const sc = playerScore(no);
     const scoreLine = sc
-      ? `<div class="pscore"><span class="pg ${sc.g}">${sc.g}</span><b>${sc.pts}<small>pt</small></b></div>`
+      ? `<div class="pscore"><b>${sc.pts}<small>pt</small></b></div>`
       : `<div class="pscore none">ポイント：記録なし</div>`;
     bars = scoreLine + bars;
     return `
     <div class="prow" data-no="${esc(no)}">
-      <div class="num">${esc(no)}</div>
+      ${numHTML(no)}
       <div class="pinfo">
         <div class="pname">${esc(p.name)}</div>
         <div class="muted">${esc(p.position && p.position !== "（未表示）" ? p.position : "ポジション未表示")}　${esc(p.bats_throws || "")}</div>
@@ -424,13 +427,13 @@ function openPlayer(no){
 
   openModal(`
     <div class="mhead">
-      <div class="num">${esc(no)}</div>
+      ${numHTML(no)}
       <div>
         <h2>${esc(r.name || nameOf(no))}</h2>
         <div class="muted">${esc(r.kana || "")}　${esc(r.position && r.position !== "（未表示）" ? r.position : "")}　${esc(r.bats_throws || "")}</div>
       </div>
     </div>
-    ${sc0 ? `<p class="pscore-big">総合 <b>${sc0.pts}pt</b> <span class="pg ${sc0.g}">${sc0.g}</span></p>` : ""}
+    ${sc0 ? `<p class="pscore-big">総合 <b>${sc0.pts}pt</b></p>` : ""}
     ${personal.length ? `<div class="card"><h3>プロフィール</h3>${personal.map(x => `<div><b>${esc(x[0])}</b>：${esc(x[1])}</div>`).join("")}</div>` : ""}
     <div class="grid-2">
       <div class="card" style="box-shadow:4px 4px 0 var(--navy)">
@@ -705,7 +708,7 @@ renderNotes();
     const rows = PIT.filter(p => p.ip >= minIp && p[key] !== null).sort((a,b) => asc ? a[key]-b[key] : b[key]-a[key]).slice(0,3);
     return rankTable(title, rows, [{h:"成績", f}]);
   };
-  const rankHTML = `
+  const rankHTML = `<div class="home-rank">
   <div class="home-sec">打撃ランキング（上位3人）</div>
   <div class="grid-2">
     ${bTop("avg","打率（打席20以上）",20, b => rate(b.avg))}
@@ -719,6 +722,7 @@ renderNotes();
     ${pTop("so","奪三振",1,false, p => p.so + "個")}
     ${pTop("w","勝利",1,false, p => p.w + "勝")}
     ${pTop("ip","投球回",1,false, p => fix(p.ip,1) + "回")}
+  </div>
   </div>`;
   document.getElementById("view-home").innerHTML = html + rankHTML;
 })();
